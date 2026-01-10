@@ -1,0 +1,65 @@
+'use client';
+
+import { BookOpen } from 'lucide-react';
+import Link from 'next/link';
+
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+export default function MyBooksPage() {
+  // TODO: 실제 독서 기록 데이터 연동
+  const readingBooks: unknown[] = [];
+  const finishedBooks: unknown[] = [];
+  const stoppedBooks: unknown[] = [];
+
+  return (
+    <div className="space-y-4 p-4">
+      <Tabs defaultValue="reading" className="w-full">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="reading">읽는 중</TabsTrigger>
+          <TabsTrigger value="finished">완독</TabsTrigger>
+          <TabsTrigger value="stopped">중단</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="reading" className="mt-4">
+          {readingBooks.length === 0 ? (
+            <EmptyState message="읽고 있는 책이 없어요" />
+          ) : (
+            <div className="space-y-3">{/* TODO: 독서 기록 카드 목록 */}</div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="finished" className="mt-4">
+          {finishedBooks.length === 0 ? (
+            <EmptyState message="완독한 책이 없어요" />
+          ) : (
+            <div className="space-y-3">{/* TODO: 독서 기록 카드 목록 */}</div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="stopped" className="mt-4">
+          {stoppedBooks.length === 0 ? (
+            <EmptyState message="중단한 책이 없어요" />
+          ) : (
+            <div className="space-y-3">{/* TODO: 독서 기록 카드 목록 */}</div>
+          )}
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
+
+function EmptyState({ message }: { message: string }) {
+  return (
+    <Card>
+      <CardContent className="flex flex-col items-center gap-3 py-12">
+        <BookOpen className="text-muted-foreground/50 h-12 w-12" />
+        <p className="text-muted-foreground text-sm">{message}</p>
+        <Button variant="outline" size="sm" asChild>
+          <Link href="/books">책 검색하기</Link>
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}
