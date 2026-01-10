@@ -21,7 +21,7 @@ export default function MyBooksPage() {
     return (
       <div className="space-y-4 p-4">
         <Skeleton className="h-10 w-full" />
-        <div className="space-y-3">
+        <div className="flex flex-col gap-4">
           <Skeleton className="h-32 w-full" />
           <Skeleton className="h-32 w-full" />
         </div>
@@ -30,9 +30,9 @@ export default function MyBooksPage() {
   }
 
   return (
-    <div className="space-y-4 p-4">
+    <div className="space-y-6 p-4">
       <Tabs defaultValue="reading" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="mb-2 grid w-full grid-cols-3">
           <TabsTrigger value="reading">
             읽는 중 {readingBooks.length > 0 && `(${readingBooks.length})`}
           </TabsTrigger>
@@ -44,11 +44,11 @@ export default function MyBooksPage() {
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="reading" className="mt-4">
+        <TabsContent value="reading" className="mt-6">
           {readingBooks.length === 0 ? (
             <EmptyState message="읽고 있는 책이 없어요" />
           ) : (
-            <div className="space-y-3">
+            <div className="flex flex-col gap-4">
               {readingBooks.map((log) => (
                 <ReadingLogCard key={log.id} log={log} />
               ))}
@@ -56,11 +56,11 @@ export default function MyBooksPage() {
           )}
         </TabsContent>
 
-        <TabsContent value="finished" className="mt-4">
+        <TabsContent value="finished" className="mt-6">
           {finishedBooks.length === 0 ? (
             <EmptyState message="완독한 책이 없어요" />
           ) : (
-            <div className="space-y-3">
+            <div className="flex flex-col gap-4">
               {finishedBooks.map((log) => (
                 <ReadingLogCard key={log.id} log={log} />
               ))}
@@ -68,11 +68,11 @@ export default function MyBooksPage() {
           )}
         </TabsContent>
 
-        <TabsContent value="stopped" className="mt-4">
+        <TabsContent value="stopped" className="mt-6">
           {stoppedBooks.length === 0 ? (
             <EmptyState message="중단한 책이 없어요" />
           ) : (
-            <div className="space-y-3">
+            <div className="flex flex-col gap-4">
               {stoppedBooks.map((log) => (
                 <ReadingLogCard key={log.id} log={log} />
               ))}
