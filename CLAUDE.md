@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Communication
+
+내가 물어보지 않아도 모든 나와의 대화에서 구현에 있어서 궁금하거나 선택이 필요한 등의 문제가 있다면 충분히 질문해도 좋아.
+
 ## Project Overview
 
 독서 경험 기반 모임 앱 - 사람들이 책을 어디까지, 왜 읽었는지를 모임 단위로 기록·공유하고 다음에 읽을 책을 합의하는 독서 경험 중심 웹앱.
@@ -47,6 +51,24 @@ pnpm test:e2e:ui      # Run with Playwright UI
 | API             | REST (Mock API until backend ready)       |
 | Testing         | Playwright (E2E)                          |
 | Package Manager | pnpm                                      |
+
+## Design Principles
+
+### Responsive & PWA
+
+이 앱은 **웹과 PWA** 모두에서 사용되므로 반응형 디자인이 필수입니다.
+
+- **Mobile-First**: 모바일 기준으로 먼저 디자인하고, 데스크톱으로 확장
+- **Breakpoints**: Tailwind 기본값 사용 (`sm:640px`, `md:768px`, `lg:1024px`)
+- **Touch-Friendly**: 터치 타겟 최소 44x44px, 적절한 간격 유지
+- **PWA Ready**: 오프라인 지원, 앱 설치 가능 (향후 구현)
+
+### UI/UX 가이드
+
+- 모든 인터랙티브 요소는 모바일에서 쉽게 탭 가능해야 함
+- 폼 입력 시 키보드가 UI를 가리지 않도록 고려
+- 로딩 상태, 에러 상태, 빈 상태 모두 처리
+- 스켈레톤 로딩으로 체감 성능 향상
 
 ## Project Structure
 
