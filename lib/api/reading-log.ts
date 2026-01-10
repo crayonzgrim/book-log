@@ -1,0 +1,22 @@
+import type {
+  CreateReadingLogRequest,
+  ReadingLog,
+  ReadingLogWithBook,
+  UpdateReadingLogRequest,
+} from '@/types';
+
+import { apiClient } from './client';
+
+export const readingLogApi = {
+  create: (data: CreateReadingLogRequest) =>
+    apiClient.post<ReadingLog>('/reading-logs', data),
+
+  update: (id: string, data: UpdateReadingLogRequest) =>
+    apiClient.put<ReadingLog>(`/reading-logs/${id}`, data),
+
+  getMyLogs: () =>
+    apiClient.get<ReadingLogWithBook[]>('/reading-logs/my'),
+
+  getByGroup: (groupId: string) =>
+    apiClient.get<ReadingLogWithBook[]>(`/groups/${groupId}/reading-logs`),
+};
