@@ -120,6 +120,17 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background-color: oklch(0.95 0 0); /* 옅은 회색 사이드 배경 */
   }
+}
+
+/* 모바일 중앙 레이아웃 */
+.mobile-container {
+  max-width: 768px;
+  margin: 0 auto;
+  background-color: oklch(1 0 0); /* 흰색 메인 영역 */
+  min-height: 100svh;
+  position: relative;
+  box-shadow: 0 0 20px oklch(0 0 0 / 5%);
 }

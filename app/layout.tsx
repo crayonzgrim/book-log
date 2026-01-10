@@ -40,7 +40,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <QueryProvider>
-          {children}
+          <div className="mobile-container">{children}</div>
           <Toaster />
         </QueryProvider>
       </body>

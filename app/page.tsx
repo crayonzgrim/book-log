@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 
 export default function HomePage() {
   return (
-    <div className="bg-background flex min-h-svh flex-col">
+    <div className="flex min-h-svh flex-col">
       {/* Hero */}
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-12">
         <div className="w-full max-w-sm space-y-8 text-center">
