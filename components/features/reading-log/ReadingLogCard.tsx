@@ -11,7 +11,10 @@ interface ReadingLogCardProps {
   log: ReadingLogWithBook;
 }
 
-const STATUS_LABELS: Record<string, { label: string; variant: 'default' | 'secondary' | 'outline' }> = {
+const STATUS_LABELS: Record<
+  string,
+  { label: string; variant: 'default' | 'secondary' | 'outline' }
+> = {
   READING: { label: '읽는 중', variant: 'default' },
   FINISHED: { label: '완독', variant: 'secondary' },
   STOPPED: { label: '중단', variant: 'outline' },
@@ -26,9 +29,9 @@ export function ReadingLogCard({ log }: ReadingLogCardProps) {
 
   return (
     <Link href={`/books/${log.bookId}`}>
-      <Card className="cursor-pointer transition-colors hover:bg-accent">
+      <Card className="hover:bg-accent cursor-pointer transition-colors">
         <CardContent className="flex gap-4 p-4">
-          <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded bg-muted">
+          <div className="bg-muted relative h-24 w-16 shrink-0 overflow-hidden rounded">
             {log.book.thumbnailUrl ? (
               <Image
                 src={log.book.thumbnailUrl}
@@ -36,9 +39,10 @@ export function ReadingLogCard({ log }: ReadingLogCardProps) {
                 fill
                 className="object-cover"
                 sizes="64px"
+                unoptimized={log.book.thumbnailUrl.includes('placehold.co')}
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-xs text-muted-foreground">
+              <div className="text-muted-foreground flex h-full w-full items-center justify-center text-xs">
                 No Image
               </div>
             )}
@@ -48,18 +52,18 @@ export function ReadingLogCard({ log }: ReadingLogCardProps) {
               <Badge variant={status.variant} className="shrink-0">
                 {status.label}
               </Badge>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-muted-foreground text-xs">
                 {progressText}
               </span>
             </div>
-            <h3 className="line-clamp-1 font-medium leading-tight">
+            <h3 className="line-clamp-1 leading-tight font-medium">
               {log.book.title}
             </h3>
-            <p className="truncate text-sm text-muted-foreground">
+            <p className="text-muted-foreground truncate text-sm">
               {log.book.author}
             </p>
             {log.memo && (
-              <p className="line-clamp-1 text-xs text-muted-foreground">
+              <p className="text-muted-foreground line-clamp-1 text-xs">
                 &quot;{log.memo}&quot;
               </p>
             )}
