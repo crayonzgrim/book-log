@@ -1,9 +1,11 @@
 'use client';
 
-import { Copy, Check, Users, BookOpen, Vote } from 'lucide-react';
+import { Copy, Check, Users, BookOpen, Vote, FileText } from 'lucide-react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { use, useState } from 'react';
 
+import { PostList } from '@/components/features/post';
 import { GroupReadingLogList } from '@/components/features/reading-log/GroupReadingLogList';
 import { VoteCandidateList } from '@/components/features/vote/VoteCandidateList';
 import { Button } from '@/components/ui/button';
@@ -18,8 +20,12 @@ interface GroupDetailPageProps {
 
 export default function GroupDetailPage({ params }: GroupDetailPageProps) {
   const { id } = use(params);
+  const searchParams = useSearchParams();
   const { data: group, isLoading, error } = useGroup(id);
   const [copied, setCopied] = useState(false);
+
+  // URL 쿼리 파라미터에서 탭 가져오기
+  const defaultTab = searchParams.get('tab') || 'reading';
 
   const handleCopyCode = async () => {
     if (!group) return;
@@ -79,15 +85,19 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
       </Card>
 
       {/* 탭 콘텐츠 */}
-      <Tabs defaultValue="reading" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
+      <Tabs defaultValue={defaultTab} className="w-full">
+        <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="reading" className="gap-1">
             <BookOpen className="h-4 w-4" />
-            <span className="hidden sm:inline">독서 현황</span>
+            <span className="hidden sm:inline">독서</span>
+          </TabsTrigger>
+          <TabsTrigger value="posts" className="gap-1">
+            <FileText className="h-4 w-4" />
+            <span className="hidden sm:inline">게시글</span>
           </TabsTrigger>
           <TabsTrigger value="vote" className="gap-1">
             <Vote className="h-4 w-4" />
-            <span className="hidden sm:inline">다음 책</span>
+            <span className="hidden sm:inline">투표</span>
           </TabsTrigger>
           <TabsTrigger value="members" className="gap-1">
             <Users className="h-4 w-4" />
@@ -102,6 +112,17 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
             </CardHeader>
             <CardContent>
               <GroupReadingLogList groupId={id} />
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="posts" className="mt-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">게시글</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <PostList groupId={id} />
             </CardContent>
           </Card>
         </TabsContent>
