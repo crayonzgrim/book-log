@@ -134,3 +134,9 @@
   position: relative;
   box-shadow: 0 0 20px oklch(0 0 0 / 5%);
 }
+
+/* Lexical 에디터 스타일 */
+.lexical-editor {
+  outline: none;
+  min-height: 250px;
+}
