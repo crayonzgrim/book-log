@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -13,12 +14,17 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useCreateReadingLog } from '@/lib/hooks/use-reading-logs';
-import type { Book, ProgressType, ReadingStatus } from '@/types';
+import {
+  useCreateReadingLog,
+  useUpdateReadingLog,
+} from '@/lib/hooks/use-reading-logs';
+import type { Book, ProgressType, ReadingLog, ReadingStatus } from '@/types';
 
 interface ReadingLogFormProps {
   book: Book;
   groupId?: string;
+  initialData?: ReadingLog;
+  onSuccess?: () => void;
 }
 
 const STATUS_OPTIONS: { value: ReadingStatus; label: string; emoji: string }[] = [
@@ -27,25 +33,70 @@ const STATUS_OPTIONS: { value: ReadingStatus; label: string; emoji: string }[] =
   { value: 'STOPPED', label: '중단', emoji: '⏸️' },
 ];
 
-export function ReadingLogForm({ book, groupId }: ReadingLogFormProps) {
-  const [status, setStatus] = useState<ReadingStatus>('READING');
-  const [progressType, setProgressType] = useState<ProgressType>('PERCENT');
-  const [progressValue, setProgressValue] = useState('');
-  const [memo, setMemo] = useState('');
+export function ReadingLogForm({
+  book,
+  groupId,
+  initialData,
+  onSuccess,
+}: ReadingLogFormProps) {
+  const isEditMode = !!initialData;
 
-  const { mutate: createLog, isPending, error } = useCreateReadingLog();
+  const [status, setStatus] = useState<ReadingStatus>(
+    initialData?.status || 'READING'
+  );
+  const [progressType, setProgressType] = useState<ProgressType>(
+    initialData?.progressType || 'PERCENT'
+  );
+  const [progressValue, setProgressValue] = useState(
+    initialData?.progressValue?.toString() || ''
+  );
+  const [memo, setMemo] = useState(initialData?.memo || '');
+
+  const { mutate: createLog, isPending: isCreating, error: createError } =
+    useCreateReadingLog();
+  const { mutate: updateLog, isPending: isUpdating, error: updateError } =
+    useUpdateReadingLog(initialData?.id || '');
+
+  const isPending = isCreating || isUpdating;
+  const error = createError || updateError;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    createLog({
-      bookId: book.id,
-      groupId: groupId || '',
+    const data = {
       status,
       progressType,
       progressValue: parseInt(progressValue, 10) || 0,
       memo,
-    });
+    };
+
+    if (isEditMode) {
+      updateLog(data, {
+        onSuccess: () => {
+          toast.success('독서 기록이 수정되었습니다.');
+          onSuccess?.();
+        },
+        onError: () => {
+          toast.error('독서 기록 수정에 실패했습니다.');
+        },
+      });
+    } else {
+      createLog(
+        {
+          bookId: book.id,
+          groupId: groupId || '',
+          ...data,
+        },
+        {
+          onSuccess: () => {
+            toast.success('독서 기록이 저장되었습니다.');
+          },
+          onError: () => {
+            toast.error('독서 기록 저장에 실패했습니다.');
+          },
+        }
+      );
+    }
   };
 
   return (
@@ -126,7 +177,11 @@ export function ReadingLogForm({ book, groupId }: ReadingLogFormProps) {
           )}
 
           <Button type="submit" className="h-12 w-full" disabled={isPending}>
-            {isPending ? '저장 중...' : '기록 저장하기'}
+            {isPending
+              ? '저장 중...'
+              : isEditMode
+                ? '수정하기'
+                : '기록 저장하기'}
           </Button>
         </form>
       </CardContent>
