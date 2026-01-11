@@ -6,6 +6,14 @@ import { useRouter } from 'next/navigation';
 import { readingLogApi } from '@/lib/api/reading-log';
 import type { CreateReadingLogRequest, UpdateReadingLogRequest } from '@/types';
 
+export function useReadingLog(id: string) {
+  return useQuery({
+    queryKey: ['reading-logs', id],
+    queryFn: () => readingLogApi.getById(id),
+    enabled: !!id,
+  });
+}
+
 export function useMyReadingLogs() {
   return useQuery({
     queryKey: ['reading-logs', 'my'],
@@ -40,6 +48,17 @@ export function useUpdateReadingLog(id: string) {
   return useMutation({
     mutationFn: (data: UpdateReadingLogRequest) =>
       readingLogApi.update(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['reading-logs'] });
+    },
+  });
+}
+
+export function useDeleteReadingLog() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (id: string) => readingLogApi.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['reading-logs'] });
     },

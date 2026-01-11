@@ -12,8 +12,14 @@ export const readingLogApi = {
   create: (data: CreateReadingLogRequest) =>
     apiClient.post<ReadingLog>('/reading-logs', data),
 
+  getById: (id: string) =>
+    apiClient.get<ReadingLogWithBook>(`/reading-logs/${id}`),
+
   update: (id: string, data: UpdateReadingLogRequest) =>
     apiClient.put<ReadingLog>(`/reading-logs/${id}`, data),
+
+  delete: (id: string) =>
+    apiClient.delete(`/reading-logs/${id}`),
 
   getMyLogs: () =>
     apiClient.get<ReadingLogWithBook[]>('/reading-logs/my'),
