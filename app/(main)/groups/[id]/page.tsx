@@ -4,6 +4,7 @@ import { Copy, Check, Users, BookOpen, Vote } from 'lucide-react';
 import Link from 'next/link';
 import { use, useState } from 'react';
 
+import { VoteCandidateList } from '@/components/features/vote/VoteCandidateList';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -118,15 +119,7 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
               <CardTitle className="text-base">다음에 읽을 책 투표</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="flex flex-col items-center gap-3 py-4">
-                <Vote className="text-muted-foreground/50 h-10 w-10" />
-                <p className="text-muted-foreground text-sm">
-                  등록된 후보 책이 없어요
-                </p>
-                <Button variant="outline" size="sm" asChild>
-                  <Link href="/books">책 추천하기</Link>
-                </Button>
-              </div>
+              <VoteCandidateList groupId={id} />
             </CardContent>
           </Card>
         </TabsContent>
