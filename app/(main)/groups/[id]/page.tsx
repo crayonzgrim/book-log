@@ -2,12 +2,13 @@
 
 import { Copy, Check, Users, BookOpen, Vote, FileText } from 'lucide-react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { use, useState } from 'react';
 
 import { PostList } from '@/components/features/post';
 import { GroupReadingLogList } from '@/components/features/reading-log/GroupReadingLogList';
 import { VoteCandidateList } from '@/components/features/vote/VoteCandidateList';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -20,12 +21,18 @@ interface GroupDetailPageProps {
 
 export default function GroupDetailPage({ params }: GroupDetailPageProps) {
   const { id } = use(params);
+  const router = useRouter();
   const searchParams = useSearchParams();
   const { data: group, isLoading, error } = useGroup(id);
   const [copied, setCopied] = useState(false);
 
   // URL 쿼리 파라미터에서 탭 가져오기
-  const defaultTab = searchParams.get('tab') || 'reading';
+  const currentTab = searchParams.get('tab') || 'reading';
+
+  // 탭 변경 시 URL 업데이트
+  const handleTabChange = (value: string) => {
+    router.push(`/groups/${id}?tab=${value}`, { scroll: false });
+  };
 
   const handleCopyCode = async () => {
     if (!group) return;
@@ -85,7 +92,7 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
       </Card>
 
       {/* 탭 콘텐츠 */}
-      <Tabs defaultValue={defaultTab} className="w-full">
+      <Tabs value={currentTab} onValueChange={handleTabChange} className="w-full">
         <TabsList className="grid w-full grid-cols-4">
           <TabsTrigger value="reading" className="gap-1">
             <BookOpen className="h-4 w-4" />
@@ -149,10 +156,19 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
               <ul className="space-y-3">
                 {group.members.map((member) => (
                   <li key={member.id} className="flex items-center gap-3">
-                    <div className="bg-muted flex h-10 w-10 items-center justify-center rounded-full font-medium">
-                      {member.email.charAt(0).toUpperCase()}
+                    <Avatar className="h-10 w-10">
+                      <AvatarFallback>
+                        {member.email.charAt(0).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="flex flex-col">
+                      <span className="text-sm font-medium">
+                        {member.email.split('@')[0]}
+                      </span>
+                      <span className="text-muted-foreground text-xs">
+                        {member.email}
+                      </span>
                     </div>
-                    <span className="text-sm">{member.email}</span>
                   </li>
                 ))}
               </ul>
