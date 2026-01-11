@@ -4,6 +4,7 @@ import { Copy, Check, Users, BookOpen, Vote } from 'lucide-react';
 import Link from 'next/link';
 import { use, useState } from 'react';
 
+import { GroupReadingLogList } from '@/components/features/reading-log/GroupReadingLogList';
 import { VoteCandidateList } from '@/components/features/vote/VoteCandidateList';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -100,15 +101,7 @@ export default function GroupDetailPage({ params }: GroupDetailPageProps) {
               <CardTitle className="text-base">모임원들의 독서 현황</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="flex flex-col items-center gap-3 py-4">
-                <BookOpen className="text-muted-foreground/50 h-10 w-10" />
-                <p className="text-muted-foreground text-sm">
-                  아직 독서 기록이 없어요
-                </p>
-                <Button variant="outline" size="sm" asChild>
-                  <Link href="/books">책 검색하기</Link>
-                </Button>
-              </div>
+              <GroupReadingLogList groupId={id} />
             </CardContent>
           </Card>
         </TabsContent>
