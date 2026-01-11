@@ -20,4 +20,7 @@ export const readingLogApi = {
 
   getByGroup: (groupId: string) =>
     apiClient.get<ReadingLogWithBookAndUser[]>(`/groups/${groupId}/reading-logs`),
+
+  shareToGroup: (logId: string, groupId: string) =>
+    apiClient.post<ReadingLog>(`/reading-logs/${logId}/share`, { groupId }),
 };

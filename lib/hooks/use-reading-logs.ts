@@ -45,3 +45,15 @@ export function useUpdateReadingLog(id: string) {
     },
   });
 }
+
+export function useShareToGroup() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: ({ logId, groupId }: { logId: string; groupId: string }) =>
+      readingLogApi.shareToGroup(logId, groupId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['reading-logs'] });
+    },
+  });
+}

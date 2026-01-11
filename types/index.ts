@@ -55,6 +55,26 @@ export interface Vote {
   createdAt: string;
 }
 
+// Post (게시글/독후감)
+export type PostType = 'REVIEW' | 'GENERAL';
+
+export interface Post {
+  id: string;
+  groupId: string;
+  userId: string;
+  bookId?: string;
+  type: PostType;
+  title: string;
+  content: string; // JSON (Novel editor content)
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface PostWithUser extends Post {
+  user: User;
+  book?: Book;
+}
+
 // ============================================
 // API Response Types
 // ============================================
