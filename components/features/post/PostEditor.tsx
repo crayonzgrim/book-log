@@ -11,7 +11,9 @@ import { ListPlugin } from '@lexical/react/LexicalListPlugin';
 import { HeadingNode, QuoteNode } from '@lexical/rich-text';
 import { ListNode, ListItemNode } from '@lexical/list';
 import { LinkNode, AutoLinkNode } from '@lexical/link';
+import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import type { EditorState } from 'lexical';
+import { useEffect } from 'react';
 
 import { EditorToolbar } from './EditorToolbar';
 import { LinkPlugin } from './plugins/LinkPlugin';
@@ -44,11 +46,29 @@ function onError(error: Error) {
   console.error(error);
 }
 
-interface PostEditorProps {
-  onChange?: (editorState: EditorState) => void;
+function LoadInitialContentPlugin({ content }: { content?: string }) {
+  const [editor] = useLexicalComposerContext();
+
+  useEffect(() => {
+    if (!content) return;
+
+    try {
+      const editorState = editor.parseEditorState(content);
+      editor.setEditorState(editorState);
+    } catch (error) {
+      console.error('Failed to load initial content:', error);
+    }
+  }, [editor, content]);
+
+  return null;
 }
 
-export function PostEditor({ onChange }: PostEditorProps) {
+interface PostEditorProps {
+  onChange?: (editorState: EditorState) => void;
+  initialContent?: string;
+}
+
+export function PostEditor({ onChange, initialContent }: PostEditorProps) {
   const initialConfig = {
     namespace: 'PostEditor',
     theme,
@@ -84,6 +104,7 @@ export function PostEditor({ onChange }: PostEditorProps) {
         <LinkPlugin />
         <ImagePlugin />
         <AutoFocusPlugin />
+        {initialContent && <LoadInitialContentPlugin content={initialContent} />}
         {onChange && (
           <OnChangePlugin onChange={(editorState) => onChange(editorState)} />
         )}

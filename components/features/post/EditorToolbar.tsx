@@ -32,7 +32,7 @@ import {
   Quote,
   Pilcrow,
   Link,
-  Image,
+  ImageIcon,
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -342,7 +342,7 @@ export function EditorToolbar() {
         className="h-8 w-8 p-0"
         title="이미지 삽입"
       >
-        <Image className="h-4 w-4" />
+        <ImageIcon className="h-4 w-4" />
       </Button>
       <input
         ref={imageInputRef}
