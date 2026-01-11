@@ -2,6 +2,7 @@ import type {
   CreateReadingLogRequest,
   ReadingLog,
   ReadingLogWithBook,
+  ReadingLogWithBookAndUser,
   UpdateReadingLogRequest,
 } from '@/types';
 
@@ -18,5 +19,5 @@ export const readingLogApi = {
     apiClient.get<ReadingLogWithBook[]>('/reading-logs/my'),
 
   getByGroup: (groupId: string) =>
-    apiClient.get<ReadingLogWithBook[]>(`/groups/${groupId}/reading-logs`),
+    apiClient.get<ReadingLogWithBookAndUser[]>(`/groups/${groupId}/reading-logs`),
 };
