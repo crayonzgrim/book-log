@@ -1,130 +1,120 @@
 import { NextResponse } from 'next/server';
 
-// Mock 모임 게시글 데이터
-const mockGroupPosts = [
+// Mock 데이터
+const mockPosts = [
   {
     id: 'post-1',
-    groupId: 'group-1',
-    userId: 'mock-user-id',
+    groupId: '1',
+    userId: 'user-1',
     bookId: 'book-1',
     type: 'REVIEW',
-    title: '원씽을 읽고',
+    title: '데미안을 읽고 나서',
     content: JSON.stringify({
-      type: 'doc',
-      content: [
-        {
-          type: 'paragraph',
-          content: [
-            { type: 'text', text: '이 책은 정말 집중의 중요성을 일깨워 주었습니다.' },
-          ],
-        },
-        {
-          type: 'paragraph',
-          content: [
-            { type: 'text', text: '한 가지에 집중하는 것이 얼마나 중요한지 다시 한번 깨달았습니다.' },
-          ],
-        },
-      ],
+      root: {
+        children: [
+          {
+            children: [{ text: '헤르만 헤세의 데미안은 정말 인상 깊은 책이었습니다.', type: 'text', version: 1 }],
+            type: 'paragraph',
+            version: 1,
+          },
+        ],
+        type: 'root',
+        version: 1,
+      },
     }),
-    createdAt: '2025-01-10T10:00:00Z',
-    updatedAt: '2025-01-10T10:00:00Z',
+    createdAt: '2024-01-10T09:00:00Z',
+    updatedAt: '2024-01-10T09:00:00Z',
     user: {
-      id: 'mock-user-id',
-      email: 'user@example.com',
-      createdAt: '2025-01-01T00:00:00Z',
+      id: 'user-1',
+      email: 'reader1@example.com',
+      createdAt: '2024-01-01T00:00:00Z',
     },
     book: {
       id: 'book-1',
-      title: '원씽 (The One Thing)',
-      author: '게리 켈러',
-      isbn: '9788901234567',
-      thumbnailUrl: 'https://placehold.co/120x174?text=원씽',
+      title: '데미안',
+      author: '헤르만 헤세',
+      isbn: '9788937460449',
+      thumbnailUrl: 'https://picsum.photos/seed/demian/120/180',
       source: 'KYOBO',
+    },
+  },
+  {
+    id: 'post-2',
+    groupId: '1',
+    userId: 'user-2',
+    type: 'GENERAL',
+    title: '이번 달 독서 모임 일정 공유',
+    content: JSON.stringify({
+      root: {
+        children: [
+          {
+            children: [{ text: '다음 주 토요일 오후 3시에 만나요!', type: 'text', version: 1 }],
+            type: 'paragraph',
+            version: 1,
+          },
+        ],
+        type: 'root',
+        version: 1,
+      },
+    }),
+    createdAt: '2024-01-08T14:00:00Z',
+    updatedAt: '2024-01-08T14:00:00Z',
+    user: {
+      id: 'user-2',
+      email: 'reader2@example.com',
+      createdAt: '2024-01-01T00:00:00Z',
     },
   },
   {
     id: 'post-3',
-    groupId: 'group-1',
-    userId: 'user-2',
+    groupId: '1',
+    userId: 'user-1',
     bookId: 'book-2',
     type: 'REVIEW',
-    title: '아토믹 해빗 완독 후기',
+    title: '1984 - 조지 오웰',
     content: JSON.stringify({
-      type: 'doc',
-      content: [
-        {
-          type: 'paragraph',
-          content: [
-            { type: 'text', text: '습관의 힘에 대해 다시 한번 생각하게 되었습니다.' },
-          ],
-        },
-      ],
+      root: {
+        children: [
+          {
+            children: [{ text: '디스토피아 소설의 고전. 현대 사회에도 많은 시사점을 주는 책입니다.', type: 'text', version: 1 }],
+            type: 'paragraph',
+            version: 1,
+          },
+        ],
+        type: 'root',
+        version: 1,
+      },
     }),
-    createdAt: '2025-01-08T15:00:00Z',
-    updatedAt: '2025-01-08T15:00:00Z',
+    createdAt: '2024-01-05T11:00:00Z',
+    updatedAt: '2024-01-05T11:00:00Z',
     user: {
-      id: 'user-2',
-      email: 'member2@example.com',
-      createdAt: '2025-01-02T00:00:00Z',
+      id: 'user-1',
+      email: 'reader1@example.com',
+      createdAt: '2024-01-01T00:00:00Z',
     },
     book: {
       id: 'book-2',
-      title: '아토믹 해빗',
-      author: '제임스 클리어',
-      isbn: '9788901234568',
-      thumbnailUrl: 'https://placehold.co/120x174?text=아토믹해빗',
+      title: '1984',
+      author: '조지 오웰',
+      isbn: '9788937460555',
+      thumbnailUrl: 'https://picsum.photos/seed/1984/120/180',
       source: 'KYOBO',
     },
   },
-  {
-    id: 'post-4',
-    groupId: 'group-1',
-    userId: 'user-3',
-    bookId: null,
-    type: 'GENERAL',
-    title: '다음 주 오프라인 모임 일정',
-    content: JSON.stringify({
-      type: 'doc',
-      content: [
-        {
-          type: 'paragraph',
-          content: [
-            { type: 'text', text: '다음 주 토요일 오후 2시에 강남역 카페에서 모임을 가지려고 합니다.' },
-          ],
-        },
-        {
-          type: 'paragraph',
-          content: [
-            { type: 'text', text: '참석 가능하신 분들은 댓글 남겨주세요!' },
-          ],
-        },
-      ],
-    }),
-    createdAt: '2025-01-07T09:00:00Z',
-    updatedAt: '2025-01-07T09:00:00Z',
-    user: {
-      id: 'user-3',
-      email: 'member3@example.com',
-      createdAt: '2025-01-03T00:00:00Z',
-    },
-    book: null,
-  },
 ];
 
-// GET /api/groups/[id]/posts - 모임 게시글 목록 조회
+// GET /api/groups/[id]/posts - 그룹 게시글 목록 조회
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  try {
-    const { id: groupId } = await params;
-    const posts = mockGroupPosts.filter((p) => p.groupId === groupId || groupId === 'group-1');
+  const { id: groupId } = await params;
 
-    return NextResponse.json(posts);
-  } catch {
-    return NextResponse.json(
-      { message: '서버 오류가 발생했습니다.' },
-      { status: 500 }
-    );
-  }
+  // 해당 그룹의 게시글만 필터링
+  const groupPosts = mockPosts
+    .filter((post) => post.groupId === groupId)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+
+  console.log(`[Mock] Fetched ${groupPosts.length} posts for group ${groupId}`);
+  return NextResponse.json(groupPosts);
 }

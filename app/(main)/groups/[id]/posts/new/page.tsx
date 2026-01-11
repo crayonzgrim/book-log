@@ -3,6 +3,7 @@
 import type { EditorState } from 'lexical';
 import { useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { toast } from 'sonner';
 
 import { PostEditor } from '@/components/features/post/PostEditor';
 import { Button } from '@/components/ui/button';
@@ -26,7 +27,7 @@ export default function NewPostPage() {
     e.preventDefault();
 
     if (!title.trim() || !editorState) {
-      alert('제목과 내용을 입력해주세요.');
+      toast.error('제목과 내용을 입력해주세요.');
       return;
     }
 
@@ -47,13 +48,14 @@ export default function NewPostPage() {
       });
 
       if (response.ok) {
-        router.push(`/groups/${groupId}`);
+        toast.success('게시글이 작성되었습니다.');
+        router.push(`/groups/${groupId}?tab=posts`);
       } else {
-        alert('게시글 작성에 실패했습니다.');
+        toast.error('게시글 작성에 실패했습니다.');
       }
     } catch (error) {
       console.error('Failed to create post:', error);
-      alert('게시글 작성에 실패했습니다.');
+      toast.error('게시글 작성에 실패했습니다.');
     } finally {
       setIsSubmitting(false);
     }

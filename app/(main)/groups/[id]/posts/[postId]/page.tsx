@@ -1,10 +1,11 @@
 'use client';
 
-import { ArrowLeft, BookOpen, Calendar, Trash2 } from 'lucide-react';
+import { ArrowLeft, BookOpen, Calendar, Pencil, Trash2 } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 
+import { PostViewer } from '@/components/features/post/PostViewer';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -61,21 +62,6 @@ export default function PostDetailPage() {
     day: 'numeric',
   });
 
-  // content에서 텍스트 추출
-  let contentText = '';
-  try {
-    const contentJson = JSON.parse(post.content);
-    if (contentJson.content) {
-      contentText = contentJson.content
-        .map((block: { content?: { text?: string }[] }) =>
-          block.content?.map((c) => c.text).join('') || ''
-        )
-        .join('\n\n');
-    }
-  } catch {
-    contentText = post.content;
-  }
-
   return (
     <div className="flex flex-col gap-6 pb-8">
       {/* 헤더 */}
@@ -91,16 +77,23 @@ export default function PostDetailPage() {
           </Badge>
         </div>
 
-        {/* TODO: 본인 게시글인 경우만 삭제 버튼 표시 */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className="text-destructive"
-          onClick={handleDelete}
-          disabled={deletePost.isPending}
-        >
-          <Trash2 className="h-5 w-5" />
-        </Button>
+        {/* TODO: 본인 게시글인 경우만 수정/삭제 버튼 표시 */}
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href={`/groups/${groupId}/posts/${postId}/edit`}>
+              <Pencil className="h-5 w-5" />
+            </Link>
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="text-destructive"
+            onClick={handleDelete}
+            disabled={deletePost.isPending}
+          >
+            <Trash2 className="h-5 w-5" />
+          </Button>
+        </div>
       </div>
 
       {/* 책 정보 (독후감인 경우) */}
@@ -153,11 +146,7 @@ export default function PostDetailPage() {
       </div>
 
       {/* 본문 */}
-      <div className="prose prose-sm max-w-none">
-        {contentText.split('\n\n').map((paragraph, index) => (
-          <p key={index}>{paragraph}</p>
-        ))}
-      </div>
+      <PostViewer content={post.content} />
     </div>
   );
 }
