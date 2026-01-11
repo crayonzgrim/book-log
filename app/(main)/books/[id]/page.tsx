@@ -58,6 +58,7 @@ export default function BookDetailPage({ params }: BookDetailPageProps) {
               fill
               className="object-cover"
               sizes="96px"
+              unoptimized={book.thumbnailUrl.includes('placehold.co')}
             />
           ) : (
             <div className="text-muted-foreground flex h-full w-full items-center justify-center text-xs">
