@@ -140,6 +140,11 @@ export interface ReadingLogWithUser extends ReadingLog {
   user: User;
 }
 
+export interface ReadingLogWithBookAndUser extends ReadingLog {
+  book: Book;
+  user: User;
+}
+
 export interface BookWithVotes extends Book {
   votes: Vote[];
   voteCount: number;
